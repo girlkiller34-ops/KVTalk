@@ -1,11 +1,8 @@
 name: Build Android APK
 
 on:
-  workflow_dispatch:
   push:
-    paths:
-      - '**.zip'
-      - '.github/workflows/build.yml'
+  workflow_dispatch:
 
 jobs:
   build:
@@ -18,11 +15,9 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-    
-
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9
+          gradle-version: '8.9'
 
       - name: Extract source
         run: unzip -o KVTalk-Android-source.zip
@@ -30,9 +25,10 @@ jobs:
       - name: Build APK
         run: |
           cd KVTalk
-          gradle assembleDebug
+          gradle assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
           name: KVTalk-APK
           path: KVTalk/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
